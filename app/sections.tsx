@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { contact } from "./contact";
 
 const links = [["Home","home"],["About us","about"],["Services","services"],["Our team","team"],["Gallery","gallery"],["Contact us","contact"]];
@@ -25,17 +25,7 @@ export function Services(){
   <button className="prev" aria-label="Previous service" onClick={()=>move(-1)}>‹</button><div className="cards" aria-live="polite">{[0,1,2].map(n=>{const [label,file]=services[(n+start)%services.length];return <figure key={label}><Photo file={file} label={label}/><figcaption>{label}</figcaption></figure>})}</div><button className="next" aria-label="Next service" onClick={()=>move(1)}>›</button></div><div className="dots">{services.map(([s],i)=><button key={s} onClick={()=>setStart(i)} aria-label={"Show "+s} aria-pressed={start===i}/>)}</div></section>
 }
 export function Mission(){
-  const section=useRef<HTMLElement>(null);
-  useEffect(()=>{
-    const el=section.current!;const motion=matchMedia("(min-width: 701px) and (prefers-reduced-motion: no-preference)");
-    let frame=0;
-    function draw(){frame=0;if(!motion.matches){el.style.removeProperty("--offset");return}const rect=el.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));el.style.setProperty("--offset",60-120*progress+"px")}
-    function update(){if(!frame)frame=requestAnimationFrame(draw)}
-    function configure(){window.removeEventListener("scroll",update);if(motion.matches)window.addEventListener("scroll",update,{passive:true});update()}
-    configure();motion.addEventListener("change",configure);window.addEventListener("resize",update);
-    return ()=>{cancelAnimationFrame(frame);motion.removeEventListener("change",configure);window.removeEventListener("resize",update);window.removeEventListener("scroll",update)}
-  },[]);
-  return <section ref={section} className="mission"><div className="moving"><Image src="/media/hero.png" fill sizes="100vw" alt=""/></div><div className="missionText"><h2>Our Mission</h2><p>Deliver reliable sound and entertainment that enhance every gathering.</p><h2>Our Vision</h2><p>Become a trusted event entertainment partner across the Coast.</p></div></section>
+  return <section className="mission"><div className="moving"><Image src="/media/truck-services.jpg" fill sizes="100vw" alt=""/></div><div className="missionText"><h2>Our Mission</h2><p>Deliver reliable sound and entertainment that enhance every gathering.</p><h2>Our Vision</h2><p>Become a trusted event entertainment partner across the Coast.</p></div></section>
 }
 const gallery=[["Events","corporate"],["Corporate events","corporate"],["DJ services","hero"],["Wedding receptions","hero"],["Professional sound","about"],["Private parties","hero"],["Dinners","corporate"],["Sound equipment","truck-gallery.jpg"],["Event lighting","hero"]];
 export function Gallery(){
